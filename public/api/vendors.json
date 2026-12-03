@@ -1,0 +1,75 @@
+[
+  {
+    "id": "2414723-kafe-Uthman",
+    "name": "Kafe Mahallah Uthman",
+    "location": "Mahallah Uthman, Ground Floor",
+    "openHours": "7:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2414723-uth-1",
+        "name": "Buttermilk Chicken",
+        "description": "Crispy chicken popcorn with creamy and aromatic buttermilk sauce",
+        "price": 9,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2414723-uth-2",
+        "name": "Chili Butter",
+        "description": "Crispy chicken popcorn with creamy and spicy buttermilk sauce",
+        "price": 10,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2414723-uth-3",
+        "name": "Nasi Goreng Kampung",
+        "description": "Traditional village-style fried chicken rice with anchovies and chillies",
+        "price": 7.5,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2414723-uth-4",
+        "name": "Mee Goreng Mamak",
+        "description": "Yellow noodles stir-fried with spices, tofu, and vegetables",
+        "price": 7,
+        "category": "Noodles",
+        "available": true
+      },
+      {
+        "id": "2414723-uth-5",
+        "name": "Roti Canai",
+        "description": "Flaky flatbread served with dhal and sambal",
+        "price": 1.5,
+        "category": "Bakery",
+        "available": true
+      },
+      {
+        "id": "2414723-uth-6",
+        "name": "Murtabak Ayam",
+        "description": "Pan-fried flatbread stuffed with minced chicken, eggs and onions",
+        "price": 6,
+        "category": "Bakery",
+        "available": true
+      },
+      {
+        "id": "2414723-uth-7",
+        "name": "Teh O Ais",
+        "description": "Iced black tea zero sugar",
+        "price": 2.5,
+        "category": "Drinks",
+        "available": false
+      },
+      {
+        "id": "2414723-uth-8",
+        "name": "Sirap Bandung",
+        "description": "Rose syrup with condensed milk",
+        "price": 3,
+        "category": "Drinks",
+        "available": true
+      }
+    ]
+  }
+]

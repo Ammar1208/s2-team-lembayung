@@ -1,6 +1,6 @@
 # s2-team-lembayung · Section 2 · Group 07
 CampusEats for IIUM: one app, every member's shop.
-Live: 
+Live: https://s2-team-lembayung.web.app
 
 ## Members
 | Matric  | Role       | Shop                 | Feature | Branch                | Folder               |
@@ -14,7 +14,7 @@ Live:
 | Favourite items | Easy access to student favourite menus |   //           |                |                  |
 
 ## Run it
-1. git clone <repo URL> && cd s1-team-rahmah
+1. git clone <https://github.com/Ammar1208/s2-team-lembayung.git> && cd s2-team-lembayung
 2. npm install
 3. Create .env.local with the VITE_FIREBASE_* keys (from the group chat, never on GitHub)
 4. npm run dev

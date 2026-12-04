@@ -1,17 +1,17 @@
 # s2-team-lembayung · Section 2 · Group 07
 CampusEats for IIUM: one app, every member's shop.
-Live: https://s1-team-rahmah.web.app
+Live: 
 
 ## Members
-| Matric  | Role       | Shop        | Feature | Branch          | Folder               |
-|---------|------------|-------------|---------|-----------------|----------------------|
-| 2414723 | Setup lead | Kopi Dahlia | Favourites | feature-Favourites | src/features/Favourites |
+| Matric  | Role       | Shop                 | Feature | Branch                | Folder               |
+|---------|------------|----------------------|---------|-----------------------|----------------------|
+| 2414723 | Setup lead | Kafe Mahallah Uthman | Favourite items | feature-Favourites | src/features/        |
 
 
 ## Features
-| Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Offline strategy |
-|---------|----------------------------------|----------------|----------------|------------------|
-| Ratings | Students can't tell which stall is good | /shop/:id (stars) | reviews | Stale-While-Revalidate |
+| Feature    | Problem it solves (who it helps)            | Screen / route | Firestore data | Offline strategy |
+|------------|---------------------------------------------|----------------|----------------|------------------|
+| Favourite items | Easy access to student favourite menus |   //           |                |                  |
 
 ## Run it
 1. git clone <repo URL> && cd s1-team-rahmah

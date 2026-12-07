@@ -6,7 +6,7 @@ Live: https://s2-team-lembayung.web.app
 | Matric  | Role       | Shop                 | Feature | Branch                | Folder               |
 |---------|------------|----------------------|---------|-----------------------|----------------------|
 | 2414723 | Setup lead | Kafe Mahallah Uthman | Favourite items | feature-Favourites | src/features/        |
-
+| 2418747 | Member     | Melati Cafe          | Vouchers| feature-vouchers      | src/features/vouchers |
 
 ## Features
 | Feature    | Problem it solves (who it helps)            | Screen / route | Firestore data | Offline strategy |

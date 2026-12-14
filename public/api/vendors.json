@@ -207,5 +207,71 @@
         "available": true
       }
     ]
+  },
+
+  {
+    "id": "2410995-kafe-ali",
+    "name": "Kafe Mahallah Ali",
+    "location": "Mahallah Ali, Block F",
+    "openHours": "8:00 am - 9:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2410995-m1",
+        "name": "Nasi Ayam Penyet",
+        "price": 9,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2410995-m2",
+        "name": "Nasi Lemak",
+        "price": 5.5,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2410995-m3",
+        "name": "Nasi Goreng Kampung",
+        "price": 6.5,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2410995-m4",
+        "name": "Mee Goreng",
+        "price": 6,
+        "category": "Noodles",
+        "available": true
+      },
+      {
+        "id": "2410995-m5",
+        "name": "Maggi Goreng",
+        "price": 5,
+        "category": "Noodles",
+        "available": true
+      },
+      {
+        "id": "2410995-d6",
+        "name": "Air Bandung",
+        "price": 3,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2410995-d7",
+        "name": "Teh Ais",
+        "price": 2.5,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2410995-d8",
+        "name": "Milo Ais",
+        "price": 3,
+        "category": "Drinks",
+        "available": true
+      }
+    ]
   }
 ]

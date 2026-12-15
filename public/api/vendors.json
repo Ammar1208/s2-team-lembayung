@@ -72,7 +72,6 @@
       }
     ]
   },
-  
   {
     "id": "2418747-melati-cafe",
     "name": "Melati Cafe",
@@ -208,7 +207,6 @@
       }
     ]
   },
-
   {
     "id": "2410995-kafe-ali",
     "name": "Kafe Mahallah Ali",
@@ -269,6 +267,79 @@
         "id": "2410995-d8",
         "name": "Milo Ais",
         "price": 3,
+        "category": "Drinks",
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "2417639-warung-selera-timur",
+    "name": "Warung Selera Timur",
+    "location": "Mahallah Ali, Block A, Ground Floor",
+    "openHours": "7:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2417639-wst-1",
+        "name": "Nasi Kerabu Ayam Percik",
+        "description": "Blue herb rice with grilled spiced chicken and keropok",
+        "price": 8.5,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2417639-wst-2",
+        "name": "Mee Celup Special",
+        "description": "Savory Thai-style noodle soup with beef slices and lime",
+        "price": 6.5,
+        "category": "Noodles",
+        "available": true
+      },
+      {
+        "id": "2417639-wst-3",
+        "name": "Teh Beng Madu",
+        "description": "Creamy iced milk tea topped with sweet honey foam",
+        "price": 3.5,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2417639-wst-4",
+        "name": "Laksam Terengganu",
+        "description": "Thick rolled flat rice noodles in rich coconut fish gravy",
+        "price": 6,
+        "category": "Noodles",
+        "available": true
+      },
+      {
+        "id": "2417639-wst-5",
+        "name": "Nasi Dagang Ikan Tongkol",
+        "description": "Fragrant reddish rice with traditional tuna curry and pickles",
+        "price": 9,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2417639-wst-6",
+        "name": "Keropok Lekor Goreng",
+        "description": "Freshly fried Terengganu fish sausage with sweet chili dip",
+        "price": 4,
+        "category": "Snacks",
+        "available": true
+      },
+      {
+        "id": "2417639-wst-7",
+        "name": "Sata Terengganu",
+        "description": "Grilled spiced fish cake wrapped in banana leaves",
+        "price": 5,
+        "category": "Snacks",
+        "available": true
+      },
+      {
+        "id": "2417639-wst-8",
+        "name": "Sirap Limau Ais",
+        "description": "Chilled rose syrup with fresh calamansi lime",
+        "price": 2.5,
         "category": "Drinks",
         "available": true
       }

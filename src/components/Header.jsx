@@ -1,33 +1,37 @@
-import { NavLink, useNavigate } from 'react-router'
+import { useNavigate , NavLink } from 'react-router'
 import { useCart } from '../hooks/useCart.js'
 import { useAuth } from '../hooks/useAuth.js'
 
+
 function Header() {
   const { count } = useCart()
-  const { user, logout } = useAuth()
+  const { user, role, logout } = useAuth()
   const navigate = useNavigate()
 
   async function handleLogout() {
-    await logout()
-    navigate('/')
+  await logout()
+  navigate('/')
   }
-
+  
   return (
     <header className="header">
-      <NavLink to="/" className="logo-link"><h1 className="logo">CampusEats</h1></NavLink>
+      <h1 className="logo">CampusEats</h1>
       <nav className="nav">
-        <NavLink to="/" end>Vendors</NavLink>
-        <NavLink to="/orders">My Orders</NavLink>
-        <NavLink to="/cart" className="cart">
+        <NavLink to="/" end className="link">Vendors</NavLink>
+        {role === 'vendor' && <NavLink to="/dashboard" className="link">Dashboard</NavLink>}
+        {role === 'admin' && <NavLink to="/admin" className="link">Admin</NavLink>}
+        {role === 'student' && <NavLink to="/become-vendor" className="link">Sell food</NavLink>}
+        <NavLink to="/orders" className="link">My Orders</NavLink>
+        <NavLink to="/cart" className="link cart">
           Cart <span className="badge">{count}</span>
         </NavLink>
         {user ? (
-          <>
-            <span className="user-name">Hi, {user.displayName || user.email}</span>
-            <button type="button" className="link" onClick={handleLogout}>Log out</button>
-          </>
-        ) : (
-          <NavLink to="/login">Log in</NavLink>
+        <>
+          <span className="user-name">Hi, {user.displayName || user.email} {role && `(${role})`} </span>
+          <button type="button" className="link" onClick={handleLogout}>Log out</button>
+        </>
+          ) : (
+        <NavLink to="/login" className="link">Log in</NavLink>
         )}
       </nav>
     </header>

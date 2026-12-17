@@ -1,50 +1,76 @@
+import { useCallback, useMemo } from 'react'
 import { CartContext } from './cart-context.js'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
+import { useAuth } from '../hooks/useAuth.js'
 
-// CartProvider owns the cart and the orders, and shares them with every component below it.
-// No more passing cart props through Header, pages and lists (prop drilling).
-export function CartProvider({ children }) {
-  const [cart, setCart] = useLocalStorage('campuseats-cart', [])
-  const [orders, setOrders] = useLocalStorage('campuseats-orders', [])
+function InnerCartProvider({ storageSuffix, children }) {
+  const [cart, setCart] = useLocalStorage(`ce-cart-${storageSuffix}`, [])
 
-  function addToCart(item) {
+  const addToCart = useCallback((item) => {
     setCart((prev) => {
-      const existing = prev.find((line) => line.item.id === item.id)
-      if (existing) {
-        return prev.map((line) => (line.item.id === item.id ? { ...line, qty: line.qty + 1 } : line))
+      const found = prev.find((line) => line.item.id === item.id)
+      if (found) {
+        return prev.map((line) =>
+          line.item.id === item.id ? { ...line, qty: line.qty + 1 } : line
+        )
       }
-      return [...prev, { item, qty: 1 }]
+      return [...prev, { item, qty: 1, note: '' }]
     })
-  }
+  }, [setCart])
 
-  function changeQty(itemId, delta) {
+  const changeQty = useCallback((itemId, delta) => {
     setCart((prev) =>
       prev
-        .map((line) => (line.item.id === itemId ? { ...line, qty: line.qty + delta } : line))
-        .filter((line) => line.qty > 0),
+        .map((line) =>
+          line.item.id === itemId ? { ...line, qty: line.qty + delta } : line
+        )
+        .filter((line) => line.qty > 0)
     )
-  }
+  }, [setCart])
 
-  function removeFromCart(itemId) {
+  const updateNote = useCallback((itemId, note) => {
+    setCart((prev) =>
+      prev.map((line) =>
+        line.item.id === itemId ? { ...line, note } : line
+      )
+    )
+    }, [setCart])
+  
+
+  const removeFromCart = useCallback((itemId) => {
     setCart((prev) => prev.filter((line) => line.item.id !== itemId))
-  }
+  }, [setCart])
 
-  function placeOrder(details) {
-    const order = {
-      id: `ord-${Date.now()}`,
-      createdAt: new Date().toISOString(),
-      ...details,
-      lines: cart,
-      total: cart.reduce((sum, line) => sum + line.item.price * line.qty, 0),
-    }
-    setOrders((prev) => [order, ...prev])
+  const clearCart = useCallback(() => {
     setCart([])
-    return order
-  }
+  }, [setCart])
 
-  const count = cart.reduce((sum, line) => sum + line.qty, 0)
-  const total = cart.reduce((sum, line) => sum + line.item.price * line.qty, 0)
 
-  const value = { cart, orders, count, total, addToCart, changeQty, removeFromCart, placeOrder }
+  const value = useMemo(() => {
+    const count = cart.reduce((sum, line) => sum + line.qty, 0)
+    const total = cart.reduce((sum, line) => sum + line.item.price * line.qty, 0)
+    return {
+      cart,
+      count,
+      total,
+      addToCart,
+      changeQty,
+      updateNote,
+      removeFromCart,
+      clearCart,
+    }
+  }, [cart, addToCart, changeQty, updateNote, removeFromCart, clearCart])
+
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
+}
+
+export function CartProvider({ children }) {
+  const { user } = useAuth()
+  const storageSuffix = user ? user.uid : 'guest'
+
+  return (
+    <InnerCartProvider key={storageSuffix} storageSuffix={storageSuffix}>
+      {children}
+    </InnerCartProvider>
+  )
 }

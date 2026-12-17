@@ -1,9 +1,8 @@
 import { Link } from 'react-router'
 
-// VendorCard is now a link to /vendor/:id instead of a button that sets state.
 function VendorCard({ vendor }) {
   return (
-    <Link to={`/vendor/${vendor.id}`} className="card vendor-card">
+    <Link to={`/vendor/${vendor.id}`} className="card vendor-card" style={{ textDecoration: 'none', color: 'inherit' }}>
       <div className="thumb" aria-hidden="true">
         {vendor.name.charAt(0)}
       </div>

@@ -1,8 +1,10 @@
-import { initializeApp } from 'firebase/app'
-import { getAuth, connectAuthEmulator } from 'firebase/auth'
+// src/firebase.js
+// Initializes Firebase Auth and Cloud Firestore using environment variables from .env.local
+import { initializeApp } from 'firebase/app';
+import { getAuth } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
 
-// The config comes from .env.local (see .env.example). These values identify your
-// project; they are not secrets. Security comes from Firebase Auth and security rules.
+// Firebase configuration loaded privately from .env.local (never hardcode keys here)
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
@@ -10,11 +12,11 @@ const firebaseConfig = {
   storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
   messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
-}
+};
 
-export const app = initializeApp(firebaseConfig)
-export const auth = getAuth(app)
+// Initialize the Firebase app instance
+export const app = initializeApp(firebaseConfig);
 
-if (import.meta.env.VITE_USE_EMULATORS === 'true') {
-  connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true })
-}
+// Export Firebase services used across the CampusEats app
+export const auth = getAuth(app);
+export const db = getFirestore(app);

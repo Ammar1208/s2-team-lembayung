@@ -9,6 +9,7 @@ Live: https://s2-team-lembayung.web.app
 | 2418747 | Member     | Melati Cafe          | Vouchers        | feature-vouchers        | src/features/vouchers     |
 | 2410995 | Member     | Kafe Mahallah Ali    | Daily Special   | feature-DailySpecial    | src/features/DailySpecial |
 | 2417639 | Member     | Warung Selera Timur  | Recently Viewed | feature-RecentlyViewed  | src/features/recent       |
+| 2413979 | Member     | TaTakaYoooo          | Recently Viewed | feature-RecentlyViewed  | src/features/recent       |
 
 ## Features
 | Feature    | Problem it solves (who it helps)            | Screen / route | Firestore data | Offline strategy |

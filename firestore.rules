@@ -72,6 +72,13 @@ match /orders/{orderId} {
 // Each member adds their feature block below, with a comment line:
 // ── Feature: <name> · owner <matric> ──
 
+// ── Feature: Favourites · owner 2414723 ──
+match /favourites/{uid} {
+  allow read, delete: if isSignedIn() && request.auth.uid == uid;
+  allow create, update: if isSignedIn() &&
+    request.auth.uid == uid &&
+    request.resource.data.keys().hasOnly(['itemIds']);
+}
 
 }
 }

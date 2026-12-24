@@ -3,10 +3,12 @@ CampusEats for IIUM: one app, every member's shop.
 Live: https://s2-team-lembayung.web.app
 
 ## Members
-| Matric  | Role       | Shop                 | Feature | Branch                | Folder               |
-|---------|------------|----------------------|---------|-----------------------|----------------------|
-| 2414723 | Setup lead | Kafe Mahallah Uthman | Favourite items | feature-Favourites | src/features/        |
-
+| Matric  | Role       | Shop                 | Feature         | Branch                  | Folder                    |
+|---------|------------|----------------------|-----------------|-------------------------|---------------------------|
+| 2414723 | Setup lead | Kafe Mahallah Uthman | Favourite items | feature-Favourites      | src/features/             |
+| 2418747 | Member     | Melati Cafe          | Vouchers        | feature-vouchers        | src/features/vouchers     |
+| 2410995 | Member     | Kafe Mahallah Ali    | Daily Special   | feature-DailySpecial    | src/features/DailySpecial |
+| 2417639 | Member     | Warung Selera Timur  | Recently Viewed | feature-RecentlyViewed  | src/features/recent       |
 
 ## Features
 | Feature    | Problem it solves (who it helps)            | Screen / route | Firestore data | Offline strategy |

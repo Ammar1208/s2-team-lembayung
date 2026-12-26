@@ -22,12 +22,13 @@ function Header() {
         {role === 'student' && <NavLink to="/become-vendor" className="link">Sell food</NavLink>}
         <NavLink to="/orders" className="link">My Orders</NavLink>
         <NavLink to="/favourites" className="link">Favourites</NavLink>
+        <NavLink to="/easy-ordering" className="link">Easy Order</NavLink>
         <NavLink to="/cart" className="link cart">
           Cart <span className="badge">{count}</span>
         </NavLink>
         {user ? (
           <>
-            <span className="user-name">Hi, {user.displayName || user.email} {role && `(${role})`} </span>
+            <span className="user-name">Hi, {user.displayName || user.email} {role && `(${role})`}</span>
             <button type="button" className="link" onClick={handleLogout}>Log out</button>
           </>
         ) : (

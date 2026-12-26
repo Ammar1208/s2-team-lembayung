@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react'
 
-// Custom hook: works like useState, but the value is saved in localStorage
-// so it survives a page refresh. A custom hook is just a function whose name starts with "use"
-// and that calls other hooks.
 export function useLocalStorage(key, initialValue) {
   const [value, setValue] = useState(() => {
     try {
       const saved = localStorage.getItem(key)
       return saved !== null ? JSON.parse(saved) : initialValue
-    } catch {
+    } catch (err) {
+      console.warn(`Error reading localStorage key "${key}":`, err)
       return initialValue
     }
   })
@@ -16,8 +14,8 @@ export function useLocalStorage(key, initialValue) {
   useEffect(() => {
     try {
       localStorage.setItem(key, JSON.stringify(value))
-    } catch {
-      // storage full or blocked: keep working in memory
+    } catch (err) {
+      console.warn(`Error setting localStorage key "${key}":`, err)
     }
   }, [key, value])
 

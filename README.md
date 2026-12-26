@@ -5,7 +5,7 @@ Live: https://s2-team-lembayung.web.app
 ## Members
 | Matric  | Role       | Shop                 | Feature         | Branch                  | Folder                    |
 |---------|------------|----------------------|-----------------|-------------------------|---------------------------|
-| 2414723 | Setup lead | Kafe Mahallah Uthman | Favourite items | feature-Favourites      | src/features/             |
+| 2414723 | Setup lead | Kafe Mahallah Uthman | Favourites      | feature-Favourites      | src/features/favourites   |
 | 2418747 | Member     | Melati Cafe          | Vouchers        | feature-vouchers        | src/features/vouchers     |
 | 2410995 | Member     | Kafe Mahallah Ali    | Daily Special   | feature-DailySpecial    | src/features/DailySpecial |
 | 2417639 | Member     | Warung Selera Timur  | Recently Viewed | feature-RecentlyViewed  | src/features/recent       |
@@ -13,7 +13,7 @@ Live: https://s2-team-lembayung.web.app
 ## Features
 | Feature    | Problem it solves (who it helps)            | Screen / route | Firestore data | Offline strategy |
 |------------|---------------------------------------------|----------------|----------------|------------------|
-| Favourite items | Easy access to student favourite menus |   //           |                |                  |
+| Favourites | Students find and reorder the food they like quickly, across all shops | /favourites + ♡ toggle on /vendor/:id | favourites/{uid} (itemIds array; owner read/write only) |                  |
 
 ## Run it
 1. git clone <https://github.com/Ammar1208/s2-team-lembayung.git> && cd s2-team-lembayung
@@ -25,7 +25,7 @@ Live: https://s2-team-lembayung.web.app
 | Role    | Email                   |
 |---------|-------------------------|
 | Admin   | admin@test.com          |
-| Vendor  | vendor-2416464@test.com |
+| Vendor  | vendor-2414723@test.com |
 | Student | student@test.com        |
 
 ## Tech

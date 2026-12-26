@@ -70,6 +70,16 @@ service cloud.firestore {
     }
 
     // Each member adds their feature block below, with a comment line:
+    // ── Feature: <name> · owner <matric> ──
+
+    // ── Feature: Favourites · owner 2414723 ──
+    match /favourites/{uid} {
+      allow read, delete: if isSignedIn() && request.auth.uid == uid;
+      allow create, update: if isSignedIn() &&
+        request.auth.uid == uid &&
+        request.resource.data.keys().hasOnly(['itemIds']);
+    }
+
     // ── Feature: Easy ordering (OKU) · owner 2413979 ──
     match /users/{uid}/settings/{docId} {
       allow read, write: if isSignedIn() && request.auth.uid == uid;

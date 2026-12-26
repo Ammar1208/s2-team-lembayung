@@ -1,10 +1,5 @@
-# AI usage log
-
-Using AI never costs marks; a vague or missing log does.
-Add a new section every week, before you tag. Did not use AI? Write "None" under Tool(s).
-
-## Week 
-- Tool(s): 
-- What I asked for: 
-- What I kept, changed or rejected, and why: 
-- One thing the AI got wrong and how I fixed it:
+## Week (Easy Ordering / OKU Feature)
+- Tool(s): Gemini
+- What I asked for: Help designing and implementing Feature #4 (Easy Ordering / OKU) for CampusEats—including Large Text and High Contrast toggles synced to Firestore with `localStorage` offline fallback, One-Tap Reorder from past orders, `firestore.rules` updates, `Header.jsx` navigation integration, and troubleshooting local setup (`.env.local`, `npm install`, auth errors, and Git feature-branch workflow).
+- What I kept, changed or rejected, and why: Kept the isolated `OkuSettingsProvider`, `EasyOrderingPage`, CSS accessibility rules, and per-user Firestore security rules because they minimized merge conflicts with teammates and worked offline. Changed the Git workflow from pushing directly to `main` to creating a dedicated `feature-easy-ordering` branch and Pull Request to match the team's repository conventions.
+- One thing the AI got wrong and how I fixed it: The initial `EasyOrderingPage.jsx` assumed every saved order had a `lines` array, which caused an `Uncaught TypeError: Cannot read properties of undefined (reading 'map')` white-screen crash when opening `/easy-ordering`. I checked the browser DevTools console, added defensive checks (`Array.isArray(o?.lines)` and optional chaining) in `EasyOrderingPage.jsx`, and cleared stale `campuseats-orders` test data from `localStorage`.

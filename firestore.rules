@@ -22,6 +22,9 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
     // Each member adds their feature block below, with a comment line:
-    // ── Feature: <name> · owner <matric> ──
+    // ── Feature: Easy ordering (OKU) · owner 2413979 ──
+    match /users/{uid}/settings/{docId} {
+      allow read, write: if isSignedIn() && request.auth.uid == uid;
+    }
   }
 }

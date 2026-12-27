@@ -30,6 +30,17 @@ export async function placeOrders(user, cart, details) {
   const batch = writeBatch(db)
   for (const [vendorId, lines] of byVendor) {
     const ref = doc(collection(db, 'orders')) // new document, auto id
+    // Owner: 2418747 (Nazim bin Azman) — Feature 10: Promotions
+    const subtotal = lines.reduce((sum, { item, qty }) => sum + item.price * qty, 0)
+    const appliesPromo =
+      Boolean(details.promoCode) &&
+      (!details.promoVendorId || details.promoVendorId === vendorId)
+    const discountAmount = appliesPromo
+      ? Math.min(subtotal, Number(details.discountAmount) || 0)
+      : 0
+    const promoCode = appliesPromo ? details.promoCode : null
+    const total = Math.max(0, Math.round((subtotal - discountAmount) * 100) / 100)
+
     batch.set(ref, {
       vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null,
       studentUid: user.uid,
@@ -45,7 +56,9 @@ export async function placeOrders(user, cart, details) {
         qty,
         note: note ?? '',
       })),
-      total: lines.reduce((sum, { item, qty }) => sum + item.price * qty, 0),
+      promoCode,
+      discountAmount,
+      total,
       status: 'Received',
       createdAt: serverTimestamp(),
     })

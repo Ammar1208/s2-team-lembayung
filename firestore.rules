@@ -85,5 +85,18 @@ service cloud.firestore {
       allow read, write: if isSignedIn() && request.auth.uid == uid;
     }
 
+    // ── Feature: Promotions · owner 2418747 ──
+    match /promos/{promoId} {
+      allow read: if isSignedIn();
+      allow create: if isAdmin() || (
+        isSignedIn() &&
+        request.resource.data.vendorOwnerUid == request.auth.uid
+      );
+      allow update, delete: if isAdmin() || (
+        isSignedIn() &&
+        resource.data.vendorOwnerUid == request.auth.uid
+      );
+    }
+
   }
 }

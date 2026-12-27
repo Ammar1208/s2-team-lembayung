@@ -14,3 +14,16 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Help designing and implementing Feature #4 (Easy Ordering / OKU) for CampusEats—including Large Text and High Contrast toggles synced to Firestore with `localStorage` offline fallback, One-Tap Reorder from past orders, `firestore.rules` updates, `Header.jsx` navigation integration, and troubleshooting local setup (`.env.local`, `npm install`, auth errors, and Git feature-branch workflow).
 - What I kept, changed or rejected, and why: Kept the isolated `OkuSettingsProvider`, `EasyOrderingPage`, CSS accessibility rules, and per-user Firestore security rules because they minimized merge conflicts with teammates and worked offline. Changed the Git workflow from pushing directly to `main` to creating a dedicated `feature-easy-ordering` branch and Pull Request to match the team's repository conventions.
 - One thing the AI got wrong and how I fixed it: The initial `EasyOrderingPage.jsx` assumed every saved order had a `lines` array, which caused an `Uncaught TypeError: Cannot read properties of undefined (reading 'map')` white-screen crash when opening `/easy-ordering`. I checked the browser DevTools console, added defensive checks (`Array.isArray(o?.lines)` and optional chaining) in `EasyOrderingPage.jsx`, and cleared stale `campuseats-orders` test data from `localStorage`.
+
+### 2418747 (Nazim bin Azman) — Feature 10: Promotions (`feat-promotions-2418747`)
+
+- **Tools used:** Gemini, Antigravity
+- **Purpose:**
+  - Debugged Firestore security rules (`isAdmin()` on vendor creation) and traced `vendorOwnerUid: null` on test orders placed prior to setting `ownerUid`.
+  - Scaffolded the Promotions feature under `src/features/promotions/` (`promosService.js`, `VendorPromos.jsx`, `PromoInput.jsx`) and wired minimal integration into `DashboardPage.jsx`, `CartPage.jsx`, and `src/services/orders.js`.
+  - Drafted the `/promos/{promoId}` Firestore security rules block under the feature placeholder in `firestore.rules`.
+- **Verification & changes made manually:**
+  - Published the updated `firestore.rules` in the Firebase Console.
+  - Verified lint (`npm run lint`) and build (`npm run build`).
+  - Tested promo code creation, active toggling, minimum-spend validation, discount calculation, and order persistence (`promoCode`, `discountAmount`, reduced `total`) end-to-end against Firestore.
+  - Reviewed all diffs and committed/pushed manually on branch `feat-promotions-2418747`.

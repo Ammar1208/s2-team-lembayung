@@ -4,6 +4,7 @@ import { useSubscription } from '../hooks/useSubscription.js'
 import { subscribeToMyVendor, setVendorOpen } from '../services/vendors.js'
 import VendorOrders from '../components/VendorOrders.jsx'
 import MenuManager from '../components/MenuManager.jsx'
+import VendorPromos from '../features/promotions/VendorPromos.jsx'
 import { Loading } from '../components/Status.jsx'
 
 function DashboardPage() {
@@ -32,6 +33,8 @@ function DashboardPage() {
       </label>
       <VendorOrders ownerUid={user.uid} />
       <MenuManager vendorId={vendor.id} />
+      // Owner: 2418747 (Nazim bin Azman) — Feature 10: Promotions
+      <VendorPromos vendor={vendor} />
     </section>
   )
 }

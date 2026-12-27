@@ -1,3 +1,5 @@
+// Owner: 2418747 (Nazim bin Azman) — Feature 10: Promotions
+
 import {
   collection, doc, getDoc, setDoc, updateDoc, deleteDoc,
   onSnapshot, query, where, serverTimestamp, Timestamp,

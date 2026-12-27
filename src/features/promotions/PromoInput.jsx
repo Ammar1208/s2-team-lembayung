@@ -1,3 +1,5 @@
+// Owner: 2418747 (Nazim bin Azman) — Feature 10: Promotions
+
 import { useEffect, useState } from 'react'
 import { calculateDiscount, validatePromo } from './promosService.js'
 

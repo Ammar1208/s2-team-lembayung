@@ -1,3 +1,5 @@
+// Owner: 2418747 (Nazim bin Azman) — Feature 10: Promotions
+
 import { useState } from 'react'
 import { useSubscription } from '../../hooks/useSubscription.js'
 import {

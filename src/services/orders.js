@@ -30,6 +30,7 @@ export async function placeOrders(user, cart, details) {
   const batch = writeBatch(db)
   for (const [vendorId, lines] of byVendor) {
     const ref = doc(collection(db, 'orders')) // new document, auto id
+    // Owner: 2418747 (Nazim bin Azman) — Feature 10: Promotions
     const subtotal = lines.reduce((sum, { item, qty }) => sum + item.price * qty, 0)
     const appliesPromo =
       Boolean(details.promoCode) &&

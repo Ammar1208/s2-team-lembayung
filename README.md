@@ -7,7 +7,7 @@ Live: https://s2-team-lembayung.web.app
 |---------|------------|----------------------|-----------------|-------------------------|---------------------------|
 | 2414723 | Setup lead | Kafe Mahallah Uthman | Favourites      | feature-Favourites      | src/features/favourites   |
 | 2418747 | Member     | Melati Cafe          | Promotions      | feature-promotions      | src/features/promotions   |
-| 2410995 | Member     | Kafe Mahallah Ali    | Daily Special   | feature-DailySpecial    | src/features/DailySpecial |
+| 2410995 | Member     | Kafe Mahallah Ali    | Opening hours and sold out | feature-opening-hours | src/features/opening-hours |
 | 2417639 | Member     | Warung Selera Timur  | Recently Viewed | feature-RecentlyViewed  | src/features/recent       |
 
 ## Features
@@ -15,6 +15,7 @@ Live: https://s2-team-lembayung.web.app
 |------------|---------------------------------------------|----------------|----------------|------------------|
 | Favourites | Students find and reorder the food they like quickly, across all shops | /favourites + ♡ toggle on /vendor/:id | favourites/{uid} (itemIds array; owner read/write only) |
 | Promotions (2418747) | Vendors run discounts to boost sales; students save money with promo codes at checkout | `/dashboard` (manage) + `/cart` (apply code) | `promos/{code}` (vendorId, vendorOwnerUid, discountType, discountValue, minSpend, active, expiresAt; signed-in read, owner/admin write) | Cache validated promos/UI state locally; require online check for final order placement & discount verification |
+| Opening hours and sold out (2410995) | Students avoid ordering from a closed shop or ordering food that has run out; vendors update this live | `/dashboard` (set hours, mark sold out), `/` and `/vendor/:id` (see status) | `vendors/{shopId}` (openTime, closeTime, openHours); `vendors/{shopId}/menu/{itemId}` (soldOut). Public read for approved shops; shop vendor/admin write | Firestore persistent cache shows last saved hours and sold-out state; checkout needs a connection |
 |              |                                            |              |                   |                   |
 
 ## Run it

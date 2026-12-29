@@ -5,6 +5,8 @@ import CheckoutForm from '../components/CheckoutForm.jsx'
 import { useCallback, useState } from 'react'
 import { useAuth } from '../hooks/useAuth.js'
 import { placeOrders } from '../services/orders.js'
+// Opening hours and sold out · 2410995
+import { checkCartCanBeOrdered } from '../features/opening-hours/openingHoursService.js'
 import PromoInput from '../features/promotions/PromoInput.jsx'
 
 function CartPage() {
@@ -19,6 +21,7 @@ function CartPage() {
   async function handlePlaceOrder(details) {
     setError('')
     try {
+      await checkCartCanBeOrdered(cart)
       await placeOrders(user, cart, {
         ...details,
         promoCode: appliedPromo?.code ?? null,

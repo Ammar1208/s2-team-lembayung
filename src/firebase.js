@@ -2,7 +2,9 @@
 // Initializes Firebase Auth and Cloud Firestore using environment variables from .env.local
 import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
+import {
+  initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
+} from 'firebase/firestore';
 
 // Firebase configuration loaded privately from .env.local (never hardcode keys here)
 const firebaseConfig = {
@@ -19,4 +21,7 @@ export const app = initializeApp(firebaseConfig);
 
 // Export Firebase services used across the CampusEats app
 export const auth = getAuth(app);
-export const db = getFirestore(app);
+// Keeps a copy of Firestore data on the device, so menus and hours load offline.
+export const db = initializeFirestore(app, {
+  localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
+});

@@ -3,6 +3,9 @@ import { Link, useLocation } from 'react-router'
 import { useAuth } from '../hooks/useAuth.js'
 import { useCart } from '../hooks/useCart.js'
 
+// Opening hours and sold out · 2410995
+import { isSoldOut } from '../features/opening-hours/hours.js'
+
 function MenuItemCard({ item, isFavorite: isFavoriteProp, onToggleFavorite: onToggleFavoriteProp, onAdd: onAddProp }) {
   const { user } = useAuth()
   const location = useLocation()
@@ -59,10 +62,10 @@ function MenuItemCard({ item, isFavorite: isFavoriteProp, onToggleFavorite: onTo
       <p className="price">RM {item.price.toFixed(2)}</p>
       <button
         className="btn"
-        disabled={!item.available}
+        disabled={isSoldOut(item) || item.shopClosed}
         onClick={() => onAdd(item)}
       >
-        {item.available ? 'Add to cart' : 'Sold out'}
+        {isSoldOut(item) ? 'Sold out' : item.shopClosed ? 'Shop closed' : 'Add to cart'}
       </button>
     </article>
   )

@@ -27,3 +27,10 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
   - Verified lint (`npm run lint`) and build (`npm run build`).
   - Tested promo code creation, active toggling, minimum-spend validation, discount calculation, and order persistence (`promoCode`, `discountAmount`, reduced `total`) end-to-end against Firestore.
   - Reviewed all diffs and committed/pushed manually on branch `feat-promotions-2418747`.
+
+## 2410995 (MEGAT ADHAM HUZAIRI BIN MEGAT AZRIN) - Feature 12: Opening hours and sold out
+- Tool(s): Claude
+- What I asked for: Help step by step to do Opening hours and sold out feature by myself.
+- What the AI gave: Files in src/features/opening-hours/, changes to the dashboard, menu, vendor and cart screens, Firestore rule checks, offline cache in firebase.js.
+- What I kept, changed or rejected, and why: I kept the separate src/features/opening-hours/ folder because it keeps my feature apart from my teammates' code. I changed nothing in the code. I tested it with my vendor account and saw Kafe Mahallah Ali showing 9:00 am - 10:00 pm and "Open now" on the vendors page.
+- One thing the AI got wrong and how I fixed it: NONE

@@ -75,11 +75,18 @@ service cloud.firestore {
       );
       allow create: if isSignedIn() &&
         request.resource.data.studentUid == request.auth.uid &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.vendorId is string &&
+        request.resource.data.vendorId.matches('[^/]+') &&
+        request.resource.data.vendorOwnerUid == shopOwner(request.resource.data.vendorId) &&
         request.resource.data.status == 'Received';
-      allow update: if isAdmin() ||
-        (isSignedIn() && resource.data.vendorOwnerUid == request.auth.uid) ||
-        (isSignedIn() && resource.data.studentUid == request.auth.uid &&
-          request.resource.data.status == resource.data.status);
+      // Updating an order must never grant access to its conversation.
+      allow update: if isSignedIn() &&
+        !request.resource.data.diff(resource.data).affectedKeys()
+          .hasAny(['studentUid', 'vendorOwnerUid', 'vendorId', 'createdAt']) &&
+        (isAdmin() || resource.data.vendorOwnerUid == request.auth.uid ||
+          (resource.data.studentUid == request.auth.uid &&
+            request.resource.data.status == resource.data.status));
       allow delete: if isSignedIn() &&
         resource.data.studentUid == request.auth.uid &&
         resource.data.status == 'Received';
@@ -87,6 +94,27 @@ service cloud.firestore {
 
     // Each member adds their feature block below, with a comment line:
     // ── Feature: <name> · owner <matric> ──
+
+    // ── Feature: Order chat · owner 2413979 ──
+    match /orders/{orderId}/messages/{messageId} {
+      function belongsToOrder(message) {
+        let order = get(/databases/$(database)/documents/orders/$(orderId)).data;
+        // Deleting a parent leaves its subcollections behind. A new order at
+        // the same path must not inherit the cancelled order's messages.
+        return order.vendorOwnerUid is string &&
+          (request.auth.uid == order.studentUid || request.auth.uid == order.vendorOwnerUid) &&
+          message.orderCreatedAt == order.createdAt;
+      }
+
+      allow read: if isSignedIn() && belongsToOrder(resource.data);
+      allow create: if isSignedIn() && belongsToOrder(request.resource.data) &&
+        request.resource.data.keys().hasOnly(['senderUid', 'text', 'createdAt', 'orderCreatedAt']) &&
+        request.resource.data.senderUid == request.auth.uid &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.text is string &&
+        request.resource.data.text.size() <= 1000 &&
+        request.resource.data.text.matches('(?s).*[^\\s].*');
+    }
 
     // ── Feature: Favourites · owner 2414723 ──
     match /favourites/{uid} {

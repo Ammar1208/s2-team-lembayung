@@ -1,6 +1,6 @@
 import { db } from '../firebase.js'
 import {
-  collection, doc, onSnapshot, query, where, orderBy,
+  collection, doc, onSnapshot, query, where,
   writeBatch, updateDoc, deleteDoc, serverTimestamp,
 } from 'firebase/firestore'
 
@@ -73,7 +73,7 @@ export function subscribeToMyOrders(uid, onData, onError) {
   return onSnapshot(
     q,
     (snapshot) => {
-      const orders = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }))
+      const orders = snapshot.docs.map((d) => ({ ...d.data(), id: d.id }))
       // newest first; sorted here because where() + orderBy() on another field needs an index
       orders.sort((a, b) => (b.createdAt?.toMillis?.() ?? Date.now()) - (a.createdAt?.toMillis?.() ?? Date.now()))
       onData(orders)
@@ -86,7 +86,7 @@ export function subscribeToVendorOrders(ownerUid, onData, onError) {
   const q = query(collection(db, 'orders'), where('vendorOwnerUid', '==', ownerUid))
   return onSnapshot(
     q,
-    (s) => onData(s.docs.map((d) => ({ id: d.id, ...d.data() }))),
+    (s) => onData(s.docs.map((d) => ({ ...d.data(), id: d.id }))),
     onError,
   )
 }

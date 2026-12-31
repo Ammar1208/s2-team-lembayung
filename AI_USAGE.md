@@ -3,6 +3,14 @@
 Using AI never costs marks; a vague or missing log does.
 Add a new section every week, before you tag. Did not use AI? Write "None" under Tool(s).
 
+## 2413979 — Week of 27 December 2026 · Feature 11 · Order chat
+- Tool(s) used — OpenAI Codex
+- Request — Implement private per-order messages for students and vendors with offline support.
+- Implementation — Codex added a shared chat panel to My Orders and the vendor dashboard, Firestore listeners, pending sends and participant checks. It kept the existing cancellation flow and bound messages to the order creation time to prevent access through reused document IDs.
+- Issue found during testing — The first version still showed the send form when a conversation failed to load. Codex moved the form into the loaded conversation and checked the revised flow in two Chrome sessions. Local emulator tests covered access controls, message validation, order isolation and offline delivery.
+- Netlify preview — Codex added a separate demo build with sample identities and browser-local data for inspection without the team's Firebase configuration. The first browser test found a timestamp serialization bug that hid replies after a role switch. Saving the timestamp in milliseconds fixed the issue.
+- Production build — Codex removed the role switch and sample data adapter, built the regular app using the project's web configuration, and verified the published Netlify files. The team's Firebase settings, data and live rules were left unchanged.
+
 ## 2414723
 - Tool(s): Gemini
 - What I asked for: Help updating my Favourites feature, Firestore rules, debugging why the heart icon stayed white on vendor pages.

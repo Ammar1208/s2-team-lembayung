@@ -1,9 +1,9 @@
 // src/firebase.js
 // Initializes Firebase Auth and Cloud Firestore using environment variables from .env.local
 import { initializeApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
+import { connectAuthEmulator, getAuth } from 'firebase/auth';
 import {
-  initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
+  connectFirestoreEmulator, initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
 } from 'firebase/firestore';
 
 // Firebase configuration loaded privately from .env.local (never hardcode keys here)
@@ -17,11 +17,19 @@ const firebaseConfig = {
 };
 
 // Initialize the Firebase app instance
-export const app = initializeApp(firebaseConfig);
+const useEmulators = import.meta.env.DEV && import.meta.env.VITE_USE_EMULATORS === 'true';
+export const app = initializeApp(useEmulators
+  ? { projectId: 'demo-campuseats', apiKey: 'demo-campuseats', appId: 'demo-campuseats' }
+  : firebaseConfig);
 
 // Export Firebase services used across the CampusEats app
 export const auth = getAuth(app);
-// Keeps a copy of Firestore data on the device, so menus and hours load offline.
+// Keep cached conversations and queued writes across reloads and tabs.
 export const db = initializeFirestore(app, {
   localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
 });
+
+if (useEmulators) {
+  connectAuthEmulator(auth, 'http://127.0.0.1:9099');
+  connectFirestoreEmulator(db, '127.0.0.1', 8080);
+}

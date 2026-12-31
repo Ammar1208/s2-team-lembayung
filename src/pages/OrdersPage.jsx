@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { useMyOrders } from '../hooks/useMyOrders.js'
 import OrderStatus from '../components/OrderStatus.jsx'
 import OrderActions from '../components/OrderActions.jsx'
+import OrderChat from '../features/order-chat/OrderChat.jsx'
 
 function OrdersPage() {
   const { orders, loading, error } = useMyOrders()
@@ -52,6 +53,7 @@ function OrdersPage() {
 
             <OrderStatus status={order.status} />
             {order.status === 'Received' && <OrderActions order={order} />}
+            <OrderChat order={order} />
           </li>
         ))}
       </ul>

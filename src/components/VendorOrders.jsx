@@ -30,6 +30,7 @@ function VendorOrders({ ownerUid }) {
                   Mark {next}
                 </button>
               )}
+              {/* Feature: Order chat · 2413979 */}
               <OrderChat order={order} />
             </li>
           )
@@ -42,7 +43,10 @@ function VendorOrders({ ownerUid }) {
             {collected.map((order) => (
               <li key={order.id} className="vendor-order">
                 <p className="cart-name">{order.studentName} · {order.pickupTime}</p>
-                <p className="muted">{order.createdAt?.toDate().toLocaleDateString('en-MY')} · {order.items.map(i => i.name).join(', ')}</p>
+                <p className="muted">
+                  {order.createdAt?.toDate?.().toLocaleDateString('en-MY')} · {order.items.map((i) => i.name).join(', ')}
+                </p>
+                {/* Feature: Order chat · 2413979 */}
                 <OrderChat order={order} />
               </li>
             ))}

@@ -1,6 +1,10 @@
 import { useState } from 'react'
 import { useSubscription } from '../hooks/useSubscription.js'
-import { subscribeToMenu, addMenuItem, setItemAvailable, deleteMenuItem } from '../services/vendors.js'
+import { subscribeToMenu, addMenuItem, deleteMenuItem } from '../services/vendors.js'
+
+// Opening hours and sold out · 2410995
+import { isSoldOut } from '../features/opening-hours/hours.js'
+import { setSoldOut } from '../features/opening-hours/openingHoursService.js'
 
 const EMPTY = { name: '', description: '', price: '', category: '', photoUrl: '' }
 
@@ -36,10 +40,10 @@ function MenuManager({ vendorId }) {
             <label>
               <input
                 type="checkbox"
-                checked={item.available}
-                onChange={(e) => setItemAvailable(vendorId, item.id, e.target.checked)}
+                checked={isSoldOut(item)}
+                onChange={(e) => setSoldOut(vendorId, item.id, e.target.checked)}
               />{' '}
-              Available
+              Sold out
             </label>
             <button
               type="button"

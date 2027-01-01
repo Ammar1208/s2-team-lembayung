@@ -36,7 +36,7 @@ function DashboardPage() {
       <OpeningHoursForm key={vendor.id} vendor={vendor} />
       <VendorOrders ownerUid={user.uid} />
       <MenuManager vendorId={vendor.id} />
-      // Owner: 2418747 (Nazim bin Azman) — Feature 10: Promotions
+      {/* Owner: 2418747 (Nazim bin Azman) — Feature 10: Promotions*/}
       <VendorPromos vendor={vendor} />
     </section>
   )

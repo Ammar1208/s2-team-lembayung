@@ -27,16 +27,6 @@ service cloud.firestore {
       );
     }
 
-    // ── Feature: Opening hours and sold out · owner 2410995 ──
-    // Times must look like 'HH:MM'; shops without times are still allowed.
-    function validHours() {
-      return request.resource.data.get('openTime', '00:00').matches('^([01][0-9]|2[0-3]):[0-5][0-9]$') &&
-        request.resource.data.get('closeTime', '00:00').matches('^([01][0-9]|2[0-3]):[0-5][0-9]$');
-    }
-    function validSoldOut() {
-      return request.resource.data.get('soldOut', false) is bool;
-    }
-
     // 2. Vendors and their menu subcollections
     match /vendors/{shopId} {
       allow read: if resource.data.approved == true || isAdmin() ||
@@ -95,6 +85,16 @@ service cloud.firestore {
     // Each member adds their feature block below, with a comment line:
     // ── Feature: <name> · owner <matric> ──
 
+    // ── Feature: Opening hours and sold out · owner 2410995 ──
+    // Times must look like 'HH:MM'; shops without times are still allowed.
+    function validHours() {
+      return request.resource.data.get('openTime', '00:00').matches('^([01][0-9]|2[0-3]):[0-5][0-9]$') &&
+        request.resource.data.get('closeTime', '00:00').matches('^([01][0-9]|2[0-3]):[0-5][0-9]$');
+    }
+    function validSoldOut() {
+      return request.resource.data.get('soldOut', false) is bool;
+    }
+    
     // ── Feature: Order chat · owner 2413979 ──
     match /orders/{orderId}/messages/{messageId} {
       function belongsToOrder(message) {

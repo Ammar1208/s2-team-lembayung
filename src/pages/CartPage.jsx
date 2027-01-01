@@ -56,7 +56,7 @@ function CartPage() {
             />
           ))}
         </ul>
-        // Owner: 2418747 (Nazim bin Azman) — Feature 10: Promotions
+        {/* Owner: 2418747 (Nazim bin Azman) — Feature 10: Promotions*/}
         <PromoInput
           cart={cart}
           appliedPromo={appliedPromo}

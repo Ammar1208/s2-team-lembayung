@@ -3,20 +3,22 @@ CampusEats for IIUM: one app, every member's shop.
 Live: https://s2-team-lembayung.web.app
 
 ## Members
-| Matric  | Role       | Shop                 | Feature         | Branch                  | Folder                    |
-|---------|------------|----------------------|-----------------|-------------------------|---------------------------|
-| 2414723 | Setup lead | Kafe Mahallah Uthman | Favourites      | feature-Favourites      | src/features/favourites   |
-| 2418747 | Member     | Melati Cafe          | Promotions      | feature-promotions      | src/features/promotions   |
-| 2410995 | Member     | Kafe Mahallah Ali    | Opening hours and sold out | feature-opening-hours | src/features/opening-hours |
-| 2417639 | Member     | Warung Selera Timur  | Recently Viewed | feature-RecentlyViewed  | src/features/recent       |
+| Matric  | Role       | Shop                 | Feature                    | Branch                  | Folder                    |
+|---------|------------|----------------------|----------------------------|-------------------------|---------------------------|
+| 2414723 | Setup lead | Kafe Mahallah Uthman | Favourites                 | feature-Favourites      | src/features/favourites   |
+| 2418747 | Member     | Melati Cafe          | Promotions                 | feature-promotions      | src/features/promotions   |
+| 2410995 | Member     | Kafe Mahallah Ali    | Opening hours and sold out | feature-opening-hours   | src/features/opening-hours|
+| 2417639 | Member     | Warung Selera Timur  | Easy Ordering (OKU)        | feature-easy-ordering   | src/features/easy-ordering|
+| 2413979 | Member     | TakaYoooo            | Order chat                 |  feature-order-chat     | src/features/order-chat   |
 
 ## Features
 | Feature    | Problem it solves (who it helps)            | Screen / route | Firestore data | Offline strategy |
 |------------|---------------------------------------------|----------------|----------------|------------------|
-| Favourites | Students find and reorder the food they like quickly, across all shops | /favourites + ♡ toggle on /vendor/:id | favourites/{uid} (itemIds array; owner read/write only) |
+| Favourites (2414723) | Students find and reorder the food they like quickly, across all shops | /favourites + ♡ toggle on /vendor/:id | favourites/{uid} (itemIds array; owner read/write only) | Loads from Firestore local cache; offline ♡ toggles queue with "Waiting to sync" and sync on reconnect |
 | Promotions (2418747) | Vendors run discounts to boost sales; students save money with promo codes at checkout | `/dashboard` (manage) + `/cart` (apply code) | `promos/{code}` (vendorId, vendorOwnerUid, discountType, discountValue, minSpend, active, expiresAt; signed-in read, owner/admin write) | Cache validated promos/UI state locally; require online check for final order placement & discount verification |
 | Opening hours and sold out (2410995) | Students avoid ordering from a closed shop or ordering food that has run out; vendors update this live | `/dashboard` (set hours, mark sold out), `/` and `/vendor/:id` (see status) | `vendors/{shopId}` (openTime, closeTime, openHours); `vendors/{shopId}/menu/{itemId}` (soldOut). Public read for approved shops; shop vendor/admin write | Firestore persistent cache shows last saved hours and sold-out state; checkout needs a connection |
-|              |                                            |              |                   |                   |
+| Easy Ordering (OKU) (2417639) | Helps OKU and visually impaired students order comfortably with Large Text, High Contrast mode, and One-Tap Reorder | /easy-ordering | users/{uid}/settings (accessibility preferences) & orders (past orders for one-tap reorder) | Firestore offline persistence (caches accessibility settings and past orders locally, syncing new reorders when back online) |
+| Order chat (2413979) | Students and vendors coordinate pickup privately for a specific order | /orders and /dashboard (Order chat panel) | orders/{orderId}/messages/{messageId} (student & vendor owner only, append-only) | Firestore persistent cache keeps history and queues pending messages until reconnection |
 
 ## Run it
 1. git clone <https://github.com/Ammar1208/s2-team-lembayung.git> && cd s2-team-lembayung

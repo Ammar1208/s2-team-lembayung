@@ -1,22 +1,31 @@
 import { Link, useNavigate } from 'react-router'
 import { useCart } from '../../hooks/useCart.js'
+import { useMyOrders } from '../../hooks/useMyOrders.js'
 import { useOkuSettings } from './OkuSettingsProvider.jsx'
 
 function EasyOrderingPage() {
   const { settings, updateSetting, syncStatus } = useOkuSettings()
-  const { orders = [], addToCart } = useCart()
+  const { addToCart } = useCart()
+  const { orders = [], loading } = useMyOrders()
   const navigate = useNavigate()
 
-  const lastOrder = orders.find((o) => Array.isArray(o?.lines) && o.lines.length > 0) || null
-  const lastLines = lastOrder?.lines ?? []
+  const lastOrder =
+    orders.find((o) => Array.isArray(o?.items) && o.items.length > 0) || null
+  const lastItems = lastOrder?.items ?? []
 
   function handleOneTapReorder() {
-    if (!lastOrder || lastLines.length === 0) return
-    for (const line of lastLines) {
-      if (!line?.item) continue
-      const qty = Number(line.qty) || 1
+    if (!lastOrder || lastItems.length === 0) return
+    for (const item of lastItems) {
+      const qty = Number(item.qty) || 1
+      const cartItem = {
+        id: item.itemId || item.id,
+        name: item.name,
+        price: Number(item.price || 0),
+        vendorId: lastOrder.vendorId,
+        vendorName: lastOrder.vendorName,
+      }
       for (let i = 0; i < qty; i += 1) {
-        addToCart(line.item)
+        addToCart(cartItem)
       }
     }
     navigate('/cart')
@@ -68,14 +77,17 @@ function EasyOrderingPage() {
 
       <div className="card oku-card">
         <h3>One-Tap Reorder</h3>
-        {lastOrder ? (
+        {loading ? (
+          <p className="muted">Loading your last order...</p>
+        ) : lastOrder ? (
           <>
             <p className="cart-name">
-              Last order:{' '}
-              {lastLines.map((l) => `${l.qty}× ${l.item?.name || 'Item'}`).join(', ')}
+              Last order ({lastOrder.vendorName || 'Vendor'}):{' '}
+              {lastItems.map((i) => `${i.qty}× ${i.name || 'Item'}`).join(', ')}
             </p>
             <p className="muted">
-              Pickup {lastOrder.pickupTime || '-'} · Mahallah {lastOrder.mahallah || '-'}
+              Pickup {lastOrder.pickupTime || '-'}
+              {lastOrder.mahallah ? ` · Mahallah ${lastOrder.mahallah}` : ''}
             </p>
             <p className="price">RM {Number(lastOrder.total || 0).toFixed(2)}</p>
             <button type="button" className="btn oku-big-btn" onClick={handleOneTapReorder}>

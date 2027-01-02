@@ -20,6 +20,16 @@ Live: https://s2-team-lembayung.web.app
 | Easy Ordering (OKU) (2417639) | Helps OKU and visually impaired students order comfortably with Large Text, High Contrast mode, and One-Tap Reorder | /easy-ordering | users/{uid}/settings (accessibility preferences) & orders (past orders for one-tap reorder) | Firestore offline persistence (caches accessibility settings and past orders locally, syncing new reorders when back online) |
 | Order chat (2413979) | Students and vendors coordinate pickup privately for a specific order | /orders and /dashboard (Order chat panel) | orders/{orderId}/messages/{messageId} (student & vendor owner only, append-only) | Firestore persistent cache keeps history and queues pending messages until reconnection |
 
+## Offline behaviour (v1.1)
+
+| What | Handled by | Strategy / behaviour | Owner |
+|---|---|---|---|
+| App shell (HTML, JS, CSS, icons) | Precache | Precache | Setup lead |
+| Page URLs (/vendor/:id, /orders) | navigateFallback | index.html | Setup lead |
+| /__/auth/ (Google sign-in) | Denylist | Network only | Setup lead |
+| Menu photos | menu-images | CacheFirst | Setup lead |
+| Firestore data | Firestore cache | Cached reads, queued writes | Setup lead |
+
 ## Run it
 1. git clone <https://github.com/Ammar1208/s2-team-lembayung.git> && cd s2-team-lembayung
 2. npm install
